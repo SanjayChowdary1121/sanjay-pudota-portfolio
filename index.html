@@ -1,667 +1,862 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sanjay Pudota Portfolio</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjay Pudota | Data Analyst Portfolio</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
 
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-            color: #1f2937;
-        }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1120;
+      color: #e5e7eb;
+    }
 
-        #loader {
-            position: fixed;
-            inset: 0;
-            background: linear-gradient(135deg, #0f172a, #1e293b);
-            color: #e2e8f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 9999;
-            flex-direction: column;
-            padding: 30px;
-        }
+    a {
+      text-decoration: none;
+    }
 
-        .loader-box {
-            width: 100%;
-            max-width: 850px;
-            background: rgba(15, 23, 42, 0.95);
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 28px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-        }
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 24px;
+    }
 
-        .loader-title {
-            font-size: 34px;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 10px;
-            color: #f8fafc;
-        }
+    .loader-box {
+      width: 100%;
+      max-width: 900px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
 
-        .loader-subtitle {
-            text-align: center;
-            color: #94a3b8;
-            margin-bottom: 28px;
-            font-size: 18px;
-        }
+    .loader-title {
+      font-size: 34px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #f8fafc;
+      text-align: center;
+    }
 
-        .terminal {
-            background: #020617;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 20px;
-            min-height: 220px;
-            font-family: "Courier New", monospace;
-            color: #93c5fd;
-            font-size: 16px;
-            line-height: 1.8;
-            white-space: pre-line;
-        }
+    .loader-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      margin-bottom: 24px;
+      font-size: 18px;
+    }
 
-        .progress-container {
-            margin-top: 24px;
-        }
+    .terminal {
+      background: #020617;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 20px;
+      min-height: 220px;
+      font-family: "Courier New", monospace;
+      color: #7dd3fc;
+      line-height: 1.8;
+      white-space: pre-line;
+      font-size: 15px;
+    }
 
-        .progress-label {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 8px;
-            color: #cbd5e1;
-            font-size: 14px;
-        }
+    .progress-wrap {
+      margin-top: 22px;
+    }
 
-        .progress-bar {
-            width: 100%;
-            height: 12px;
-            background: #1e293b;
-            border-radius: 999px;
-            overflow: hidden;
-        }
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      color: #cbd5e1;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
 
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #38bdf8, #60a5fa);
-            border-radius: 999px;
-            animation: loadBar 4s linear forwards;
-        }
+    .progress-bar {
+      height: 12px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
 
-        @keyframes loadBar {
-            from { width: 0%; }
-            to { width: 100%; }
-        }
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #38bdf8, #2563eb);
+      animation: fillBar 4.2s linear forwards;
+    }
 
-        #portfolio {
-            display: none;
-        }
+    @keyframes fillBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
 
-        header {
-            background: linear-gradient(135deg, #1e293b, #0f172a);
-            color: white;
-            padding: 45px 20px;
-            text-align: center;
-        }
+    #portfolio {
+      display: none;
+    }
 
-        header h1 {
-            margin-bottom: 10px;
-            font-size: 48px;
-        }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
 
-        header p {
-            margin: 8px 0;
-            font-size: 20px;
-        }
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
 
-        nav {
-            background-color: #0f172a;
-            padding: 14px;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
 
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 12px;
-            font-size: 15px;
-        }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
 
-        nav a:hover {
-            color: #93c5fd;
-        }
+    .nav-links a {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
 
-        section {
-            background: white;
-            margin: 20px;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-        }
+    .nav-links a:hover {
+      color: #7dd3fc;
+    }
 
-        h2 {
-            color: #1e293b;
-            margin-top: 0;
-            font-size: 24px;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
 
-        h3 {
-            margin-bottom: 8px;
-            color: #0f172a;
-        }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: stretch;
+      margin-top: 24px;
+    }
 
-        .subtext {
-            color: #475569;
-            margin-bottom: 10px;
-        }
+    .hero-left,
+    .hero-right,
+    .panel,
+    .project-card,
+    .skill-card,
+    .cert-card,
+    .contact-card {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 20px;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.22);
+    }
 
-        .card-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+    .hero-left {
+      padding: 36px;
+      background: radial-gradient(circle at top left, rgba(37, 99, 235, 0.22), transparent 35%), rgba(15, 23, 42, 0.95);
+    }
 
-        .card {
-            background: #f8fafc;
-            padding: 18px;
-            border-radius: 10px;
-            flex: 1 1 300px;
-            border: 1px solid #e2e8f0;
-        }
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
 
-        .metric-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-        }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 56px;
+      line-height: 1.05;
+      color: #f8fafc;
+    }
 
-        .metric-card {
-            background: linear-gradient(135deg, #ffffff, #f8fafc);
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 5px solid #2563eb;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-        }
+    .hero-subtitle {
+      font-size: 24px;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
 
-        .metric-card h3 {
-            margin: 0 0 8px;
-            font-size: 15px;
-            color: #475569;
-        }
+    .hero-text {
+      color: #94a3b8;
+      font-size: 17px;
+      line-height: 1.7;
+      max-width: 760px;
+    }
 
-        .metric-value {
-            font-size: 30px;
-            font-weight: bold;
-            color: #0f172a;
-        }
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
 
-        .metric-note {
-            margin-top: 6px;
-            font-size: 13px;
-            color: #64748b;
-        }
+    .btn-primary,
+    .btn-secondary {
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      display: inline-block;
+    }
 
-        .chart-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
+    .btn-primary {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      color: white;
+    }
 
-        .chart-card {
-            background: #f8fafc;
-            padding: 18px;
-            border-radius: 10px;
-            border: 1px solid #e2e8f0;
-        }
+    .btn-secondary {
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.55);
+    }
 
-        .chart-wrap {
-            position: relative;
-            height: 320px;
-        }
+    .hero-right {
+      padding: 22px;
+    }
 
-        .two-column {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
+    .mini-dashboard-title {
+      color: #f8fafc;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
 
-        .two-column .card {
-            flex: 1 1 450px;
-        }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
 
-        ul {
-            padding-left: 20px;
-        }
+    .mini-card {
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+    }
 
-        li {
-            margin-bottom: 10px;
-            line-height: 1.5;
-        }
+    .mini-card span {
+      display: block;
+      color: #94a3b8;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
 
-        a.link {
-            color: #2563eb;
-            text-decoration: none;
-        }
+    .mini-card strong {
+      font-size: 26px;
+      color: #f8fafc;
+    }
 
-        a.link:hover {
-            text-decoration: underline;
-        }
+    .mini-card p {
+      color: #cbd5e1;
+      font-size: 12px;
+      margin: 8px 0 0;
+      line-height: 1.5;
+    }
 
-        @media (max-width: 900px) {
-            .chart-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+    .section-title {
+      font-size: 30px;
+      color: #f8fafc;
+      margin: 0 0 18px;
+    }
 
-        @media (max-width: 768px) {
-            header h1 {
-                font-size: 34px;
-            }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin: 24px 0;
+    }
 
-            header p {
-                font-size: 16px;
-            }
+    .stat-chip {
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
 
-            nav a {
-                display: inline-block;
-                margin: 6px 8px;
-            }
+    .stat-chip .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
 
-            .loader-title {
-                font-size: 26px;
-            }
+    .stat-chip .label {
+      margin-top: 6px;
+      color: #94a3b8;
+      font-size: 13px;
+    }
 
-            .loader-subtitle {
-                font-size: 16px;
-            }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
 
-            .terminal {
-                font-size: 14px;
-            }
-        }
-    </style>
+    .panel {
+      padding: 26px;
+    }
+
+    .panel p,
+    .panel li,
+    .project-card li,
+    .contact-card p,
+    .cert-card p {
+      color: #cbd5e1;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .panel ul,
+    .project-card ul {
+      padding-left: 20px;
+      margin: 12px 0 0;
+    }
+
+    .panel li,
+    .project-card li {
+      margin-bottom: 10px;
+    }
+
+    .subhead {
+      color: #93c5fd;
+      font-size: 14px;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .edu-item {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .edu-item h3,
+    .panel h3,
+    .project-card h3,
+    .cert-card h3,
+    .contact-card h3 {
+      margin: 0 0 8px;
+      color: #f8fafc;
+      font-size: 22px;
+    }
+
+    .muted {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .experience-feature {
+      margin-top: 24px;
+    }
+
+    .experience-feature .panel {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(17, 24, 39, 0.96));
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .project-card {
+      padding: 24px;
+    }
+
+    .project-tools {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(37, 99, 235, 0.18);
+      color: #93c5fd;
+      margin-bottom: 14px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .skill-card {
+      padding: 20px;
+    }
+
+    .skill-card h3 {
+      margin: 0 0 14px;
+      color: #f8fafc;
+      font-size: 20px;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      font-size: 13px;
+    }
+
+    .cert-grid,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 16px;
+    }
+
+    .cert-card,
+    .contact-card {
+      padding: 24px;
+    }
+
+    .contact-link {
+      color: #7dd3fc;
+      word-break: break-word;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      font-size: 14px;
+      padding: 24px 12px 10px;
+    }
+
+    @media (max-width: 1100px) {
+      .hero,
+      .two-col,
+      .projects-grid,
+      .skills-grid,
+      .cert-grid,
+      .contact-grid,
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-strip {
+        display: grid;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 40px;
+      }
+
+      .hero-subtitle {
+        font-size: 20px;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-links {
+        gap: 10px;
+      }
+
+      .mini-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .loader-title {
+        font-size: 26px;
+      }
+
+      .loader-subtitle {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <div id="loader">
-        <div class="loader-box">
-            <div class="loader-title">Analytics Portfolio Initialization</div>
-            <div class="loader-subtitle">Launching Sanjay Pudota's data and compliance workspace...</div>
-
-            <div class="terminal" id="terminalText"></div>
-
-            <div class="progress-container">
-                <div class="progress-label">
-                    <span>Loading portfolio modules...</span>
-                    <span id="progressPercent">0%</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
-            </div>
+  <div id="loader">
+    <div class="loader-box">
+      <div class="loader-title">Analytics Portfolio Initialization</div>
+      <div class="loader-subtitle">Launching Sanjay Pudota's data and reporting workspace...</div>
+      <div class="terminal" id="terminalText"></div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Loading portfolio modules...</span>
+          <span id="progressPercent">0%</span>
         </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="portfolio">
+    <div class="topbar">
+      <div class="nav">
+        <div class="brand">Sanjay Pudota</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
     </div>
 
-    <div id="portfolio">
-        <header>
-            <h1>Sanjay Pudota</h1>
-            <p>Data Analyst | Compliance & Risk Analytics | Power BI | SQL</p>
-            <p>Business & Information Systems Graduate | Dashboard Reporting | Process Improvement</p>
-        </header>
+    <div class="container">
+      <section class="hero">
+        <div class="hero-left">
+          <div class="eyebrow">Data Analyst Portfolio</div>
+          <h1>Sanjay Pudota</h1>
+          <div class="hero-subtitle">Data Analyst | Compliance & Risk Analytics | Power BI | SQL</div>
+          <div class="hero-text">
+            Business and Information Systems graduate with hands-on experience in dashboard reporting, compliance analytics, process mapping, and cross-functional data support. I build structured, decision-ready insights that connect business needs with data-driven execution.
+          </div>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Contact Me</a>
+            <a href="#projects" class="btn-secondary">View Projects</a>
+          </div>
+        </div>
 
-        <nav>
-            <a href="#dashboard">Dashboard</a>
-            <a href="#about">About</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#certifications">Certifications</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-        <section id="dashboard">
-            <h2>Analytics Dashboard</h2>
-            <div class="metric-grid">
-                <div class="metric-card">
-                    <h3>Dashboards Built</h3>
-                    <div class="metric-value">12+</div>
-                    <div class="metric-note">Reporting and analytics-focused dashboard work</div>
-                </div>
-                <div class="metric-card">
-                    <h3>Projects Completed</h3>
-                    <div class="metric-value">6</div>
-                    <div class="metric-note">Academic and portfolio analytics projects</div>
-                </div>
-                <div class="metric-card">
-                    <h3>Core Tools</h3>
-                    <div class="metric-value">5</div>
-                    <div class="metric-note">Power BI, SQL, Excel, Tableau, Python</div>
-                </div>
-                <div class="metric-card">
-                    <h3>Certifications</h3>
-                    <div class="metric-value">4</div>
-                    <div class="metric-note">Technical and analytics-related certifications</div>
-                </div>
-                <div class="metric-card">
-                    <h3>Analyst Experience</h3>
-                    <div class="metric-value">1</div>
-                    <div class="metric-note">Professional data and compliance analyst role</div>
-                </div>
-                <div class="metric-card">
-                    <h3>Data Accuracy Focus</h3>
-                    <div class="metric-value">90%</div>
-                    <div class="metric-note">Strong emphasis on reporting quality and clarity</div>
-                </div>
+        <div class="hero-right">
+          <div class="mini-dashboard-title">Portfolio Snapshot</div>
+          <div class="mini-grid">
+            <div class="mini-card">
+              <span>Professional Experience</span>
+              <strong>HVCU</strong>
+              <p>Legal & Compliance Data Analyst with reporting, workflow, and process analysis exposure.</p>
             </div>
-
-            <div class="chart-grid" style="margin-top: 24px;">
-                <div class="chart-card">
-                    <h3>Monthly Reporting Trend</h3>
-                    <div class="chart-wrap">
-                        <canvas id="reportingChart"></canvas>
-                    </div>
-                </div>
-
-                <div class="chart-card">
-                    <h3>Skills Proficiency Overview</h3>
-                    <div class="chart-wrap">
-                        <canvas id="skillsChart"></canvas>
-                    </div>
-                </div>
+            <div class="mini-card">
+              <span>Projects</span>
+              <strong>5+</strong>
+              <p>Analytics, forecasting, machine learning, and systems-focused academic work.</p>
             </div>
+            <div class="mini-card">
+              <span>Primary Tools</span>
+              <strong>Power BI</strong>
+              <p>Also experienced with SQL, Excel, Tableau, Python, and reporting workflows.</p>
+            </div>
+            <div class="mini-card">
+              <span>Core Strength</span>
+              <strong>Reporting</strong>
+              <p>Strong focus on dashboards, business visibility, compliance support, and process improvement.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="stats-strip">
+        <div class="stat-chip">
+          <div class="value">1</div>
+          <div class="label">Professional Role</div>
+        </div>
+        <div class="stat-chip">
+          <div class="value">5+</div>
+          <div class="label">Major Projects</div>
+        </div>
+        <div class="stat-chip">
+          <div class="value">4</div>
+          <div class="label">Core Tools</div>
+        </div>
+        <div class="stat-chip">
+          <div class="value">2</div>
+          <div class="label">Certifications</div>
+        </div>
+        <div class="stat-chip">
+          <div class="value">7+</div>
+          <div class="label">HVCU Highlights</div>
+        </div>
+        <div class="stat-chip">
+          <div class="value">100%</div>
+          <div class="label">Real Experience Focus</div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <section id="about" class="panel">
+          <div class="subhead">About</div>
+          <h2 class="section-title">Who I Am</h2>
+          <p>
+            I am a data analyst with a background in computer science, business, and information systems. My experience includes compliance analytics, dashboard reporting, process documentation, and data-driven business support. I enjoy turning raw information into clear insights that improve visibility and help teams make better decisions.
+          </p>
+          <p>
+            My strongest tools are Power BI, SQL, Excel, and Tableau, and I am especially interested in roles where I can combine analytics, reporting, stakeholder communication, and process improvement.
+          </p>
         </section>
 
-        <section id="about">
-            <h2>About Me</h2>
-            <p>
-                I am a Data Analyst with a strong academic background in computer science, business, and information systems,
-                along with hands-on experience in compliance analytics, dashboard reporting, and business data analysis.
-                My work focuses on transforming raw data into meaningful insights that support operational visibility,
-                regulatory tracking, and informed decision-making.
-            </p>
-            <p>
-                I have experience using Power BI, SQL, Excel, Tableau, and Python for reporting, visualization, and analysis.
-                I am particularly interested in data analyst, compliance analyst, risk analyst, and business analyst roles where
-                I can combine technical skills with business understanding to solve problems and improve processes.
-            </p>
+        <section id="education" class="panel">
+          <div class="subhead">Education</div>
+          <h2 class="section-title">Academic Background</h2>
+
+          <div class="edu-item">
+            <h3>New Jersey Institute of Technology</h3>
+            <div class="muted">Master of Science in Business and Information Systems | Graduated December 2024 | GPA: 3.5</div>
+            <p>Focused on analytics, business systems, system analysis, enterprise architecture, and data-driven decision-making through practical academic projects.</p>
+          </div>
+
+          <div class="edu-item">
+            <h3>Loyola Academy</h3>
+            <div class="muted">Bachelor’s Degree in Computer Science and Engineering | 70%</div>
+            <p>Built technical foundations in programming, analytics, machine learning, and systems thinking, including a project on predicting machine failure using ML algorithms.</p>
+          </div>
         </section>
+      </div>
 
-        <section id="education">
-            <h2>Education</h2>
-            <div class="two-column">
-                <div class="card">
-                    <h3>New Jersey Institute of Technology</h3>
-                    <p class="subtext">Master of Science in Business and Information Systems | Graduated December 2024</p>
-                    <ul>
-                        <li>Built a strong foundation in business systems, analytics, system analysis, and data-driven decision-making.</li>
-                        <li>Completed academic projects in forecasting, data analytics, web systems development, enterprise architecture, and business analysis.</li>
-                        <li>Graduated with a GPA of 3.5.</li>
-                    </ul>
-                </div>
+      <section id="experience" class="experience-feature">
+        <div class="panel">
+          <div class="subhead">Professional Experience</div>
+          <h2 class="section-title">Legal & Compliance Data Analyst — Hudson Valley Credit Union</h2>
+          <div class="muted">Poughkeepsie, New York</div>
+          <ul>
+            <li>Collaborated with compliance, legal, IT, and business teams to support reporting, data analysis, and operational visibility across regulatory and internal workflows.</li>
+            <li>Built and supported dashboard reporting concepts using Power BI to improve visibility into compliance metrics, risk trends, and decision-making needs.</li>
+            <li>Worked with Excel, structured reporting, and data analysis approaches to identify trends, inconsistencies, and opportunities for process improvement.</li>
+            <li>Supported regulatory change management tracking by helping organize items, maintain reporting structure, and improve visibility across requests and updates.</li>
+            <li>Created and documented process mappings to clarify workflows, improve understanding across teams, and identify areas where steps could be streamlined.</li>
+            <li>Assisted in improving and partially automating reporting and tracking activities, reducing manual effort and improving consistency in business processes.</li>
+            <li>Managed and maintained compliance-related datasets and tracking information to ensure data accuracy, organization, and stakeholder accessibility.</li>
+            <li>Supported cross-functional communication by helping connect reporting needs between departments and improving clarity around requests and status updates.</li>
+            <li>Helped present data in a more structured and actionable way for internal stakeholders through organized reporting outputs and dashboard-oriented thinking.</li>
+          </ul>
+        </div>
+      </section>
 
-                <div class="card">
-                    <h3>Loyola Academy</h3>
-                    <p class="subtext">Bachelor’s Degree in Computer Science and Engineering</p>
-                    <ul>
-                        <li>Developed technical knowledge in software, programming, analytics, and machine learning foundations.</li>
-                        <li>Worked on a machine failure prediction project using machine learning algorithms in an industrial use case.</li>
-                        <li>Completed undergraduate studies with a percentage of 70%.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills">
-            <h2>Skills</h2>
-            <div class="card-container">
-                <div class="card">
-                    <h3>Analytics & Visualization Tools</h3>
-                    <ul>
-                        <li>Power BI</li>
-                        <li>Tableau</li>
-                        <li>Microsoft Excel</li>
-                        <li>Dashboard Development</li>
-                        <li>Data Visualization</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Technical Skills</h3>
-                    <ul>
-                        <li>SQL</li>
-                        <li>Python</li>
-                        <li>HTML</li>
-                        <li>CSS</li>
-                        <li>Data Analysis</li>
-                        <li>Data Cleaning</li>
-                        <li>Reporting and Metrics Tracking</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Business, Compliance & Process Skills</h3>
-                    <ul>
-                        <li>Compliance Analytics</li>
-                        <li>Risk Reporting</li>
-                        <li>Process Improvement</li>
-                        <li>Business Analysis</li>
-                        <li>System Analysis and Design</li>
-                        <li>Stakeholder Communication</li>
-                        <li>Regulatory Tracking</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Platforms & Other Tools</h3>
-                    <ul>
-                        <li>ServiceNow</li>
-                        <li>Salesforce</li>
-                        <li>Zoho CRM</li>
-                        <li>Google Analytics</li>
-                        <li>Mailchimp</li>
-                        <li>Canva</li>
-                        <li>Microsoft Office Suite</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience">
-            <h2>Professional Experience</h2>
-            <h3>Legal & Compliance Data Analyst – Hudson Valley Credit Union</h3>
-            <p class="subtext">Poughkeepsie, New York</p>
+      <section id="projects">
+        <div class="subhead">Projects</div>
+        <h2 class="section-title">Selected Projects</h2>
+        <div class="projects-grid">
+          <div class="project-card">
+            <div class="project-tools">SQL • Visualization • Analytics</div>
+            <h3>E-Commerce Sales Analysis</h3>
             <ul>
-                <li>Supported compliance reporting and analytics activities by working with data, dashboards, and documentation used for regulatory and operational visibility.</li>
-                <li>Assisted in organizing, tracking, and analyzing compliance-related information to improve reporting accuracy and support internal decision-making.</li>
-                <li>Worked with business data, reporting tools, and workflow information to identify trends, gaps, and opportunities for process improvement.</li>
-                <li>Contributed to dashboard and reporting efforts that helped present compliance and risk-related metrics in a more structured and understandable format.</li>
-                <li>Helped maintain organized tracking of requests, reports, and regulatory items across business processes and internal teams.</li>
-                <li>Supported process mapping and operational analysis activities by documenting workflows and identifying steps where efficiency and visibility could be improved.</li>
+              <li>Analyzed e-commerce sales data to identify trends, performance patterns, and improvement opportunities.</li>
+              <li>Used analytics and reporting techniques to study business performance and customer-related insights.</li>
+              <li>Presented findings in a structured format to support data-driven business understanding.</li>
             </ul>
-        </section>
+          </div>
 
-        <section id="projects">
-            <h2>Projects</h2>
-            <div class="card-container">
-                <div class="card">
-                    <h3>Compliance Dashboard</h3>
-                    <ul>
-                        <li>Designed dashboard concepts for compliance and risk monitoring using reporting and visualization techniques.</li>
-                        <li>Focused on improving the visibility of regulatory tracking, trends, and reporting metrics for business users.</li>
-                        <li>Demonstrated how data can be presented in a clear and decision-friendly format for internal stakeholders.</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>E-Commerce Sales Analysis</h3>
-                    <ul>
-                        <li>Analyzed e-commerce sales data to identify business trends, performance patterns, and improvement opportunities.</li>
-                        <li>Built insights around sales activity and reporting outputs using analytics and visualization techniques.</li>
-                        <li>Presented findings in a structured format to support data-driven business understanding.</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Machine Failure Prediction Using ML Algorithms</h3>
-                    <ul>
-                        <li>Developed a machine learning project focused on predicting machine failures in automated industrial environments.</li>
-                        <li>Applied analytical thinking and model-based techniques to identify failure patterns from data.</li>
-                        <li>Demonstrated how predictive analytics can support operational reliability and early issue detection.</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Time Series Forecasting of Coca-Cola Stock Prices</h3>
-                    <ul>
-                        <li>Built a forecasting project using ARIMA to analyze historical stock price trends and project future values.</li>
-                        <li>Explored time series concepts, trend behavior, and model-based prediction methods.</li>
-                        <li>Showed the use of statistical analysis in financial forecasting scenarios.</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Diabetes Analysis Using SVM</h3>
-                    <ul>
-                        <li>Used Support Vector Machines to analyze diabetes-related data and support early pattern identification.</li>
-                        <li>Applied machine learning techniques to a healthcare-focused dataset for analytical interpretation.</li>
-                        <li>Strengthened understanding of classification models and predictive analysis use cases.</li>
-                    </ul>
-                </div>
-
-                <div class="card">
-                    <h3>Online Education Website Development</h3>
-                    <ul>
-                        <li>Developed an online education website project using Python and related tools.</li>
-                        <li>Created a platform concept where students and faculty could interact through a structured online learning system.</li>
-                        <li>Combined technical development with user-focused functionality and business requirements.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section id="certifications">
-            <h2>Certifications</h2>
+          <div class="project-card">
+            <div class="project-tools">Machine Learning • Predictive Analytics</div>
+            <h3>Machine Failure Prediction Using ML Algorithms</h3>
             <ul>
-                <li>ServiceNow Certified System Administrator</li>
-                <li>HIPAA Certification</li>
-                <li>Google Analytics Certification</li>
-                <li>HubSpot Email Marketing Certification</li>
+              <li>Developed a machine learning project focused on predicting failures in automated industrial environments.</li>
+              <li>Applied analytical thinking and model-based methods to identify failure patterns from data.</li>
+              <li>Showed how predictive analytics can support operational reliability and early issue detection.</li>
             </ul>
-        </section>
+          </div>
 
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Email: sanjaychowdary87@gmail.com</p>
-            <p>LinkedIn:
-                <a class="link" href="https://www.linkedin.com/" target="_blank">www.linkedin.com/in/sanjay-p1324</a>
-            </p>
-            <p>GitHub:
-                <a class="link" href="https://github.com/SanjayChowdary1121" target="_blank">github.com/SanjayChowdary1121</a>
-            </p>
-        </section>
+          <div class="project-card">
+            <div class="project-tools">ARIMA • Forecasting • Time Series</div>
+            <h3>Time Series Forecasting of Coca-Cola Stock Prices</h3>
+            <ul>
+              <li>Built a forecasting project using ARIMA to analyze historical stock data and estimate future values.</li>
+              <li>Explored trend behavior and time series modeling techniques.</li>
+              <li>Demonstrated the use of statistical analysis in a finance-oriented use case.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-tools">SVM • Healthcare Analytics</div>
+            <h3>Diabetes Analysis Using SVM</h3>
+            <ul>
+              <li>Applied Support Vector Machines to analyze diabetes-related data and identify meaningful patterns.</li>
+              <li>Used machine learning methods in a healthcare-focused analytical scenario.</li>
+              <li>Strengthened classification modeling and predictive analysis skills.</li>
+            </ul>
+          </div>
+
+          <div class="project-card">
+            <div class="project-tools">Python • Web Systems</div>
+            <h3>Online Education Website Development</h3>
+            <ul>
+              <li>Developed an online education website project using Python and related technologies.</li>
+              <li>Created a structured learning platform concept for students and faculty interaction.</li>
+              <li>Combined technical development with user-focused business requirements.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="subhead">Skills</div>
+        <h2 class="section-title">Tools and Capabilities</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Analytics Tools</h3>
+            <div class="skill-list">
+              <span class="tag">Power BI</span>
+              <span class="tag">Tableau</span>
+              <span class="tag">Excel</span>
+              <span class="tag">Dashboard Reporting</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Technical Skills</h3>
+            <div class="skill-list">
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Data Analysis</span>
+              <span class="tag">Data Visualization</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Business & Compliance</h3>
+            <div class="skill-list">
+              <span class="tag">Compliance Analytics</span>
+              <span class="tag">Risk Reporting</span>
+              <span class="tag">Process Improvement</span>
+              <span class="tag">Business Analysis</span>
+              <span class="tag">Stakeholder Communication</span>
+              <span class="tag">Process Mapping</span>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <h3>Platforms</h3>
+            <div class="skill-list">
+              <span class="tag">ServiceNow</span>
+              <span class="tag">Salesforce</span>
+              <span class="tag">Zoho CRM</span>
+              <span class="tag">Microsoft Office</span>
+              <span class="tag">Canva</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certifications">
+        <div class="subhead">Certifications</div>
+        <h2 class="section-title">Verified Credentials</h2>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <h3>ServiceNow Certified System Administrator</h3>
+            <p>Credential demonstrating platform administration knowledge and structured system understanding.</p>
+          </div>
+          <div class="cert-card">
+            <h3>HIPAA Certification</h3>
+            <p>Credential reflecting knowledge of privacy, compliance, and healthcare-related data handling fundamentals.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="subhead">Contact</div>
+        <h2 class="section-title">Let’s Connect</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Professional Contact</h3>
+            <p>Email: <span class="contact-link">sanjaychowdary87@gmail.com</span></p>
+            <p>GitHub: <a class="contact-link" href="https://github.com/SanjayChowdary1121" target="_blank">github.com/SanjayChowdary1121</a></p>
+            <p>LinkedIn: <a class="contact-link" href="https://www.linkedin.com/" target="_blank">www.linkedin.com/in/sanjay-p1324</a></p>
+          </div>
+
+          <div class="contact-card">
+            <h3>Professional Profile</h3>
+<p>
+I am a Data Analyst with a strong foundation in business and information systems, specializing in compliance analytics, dashboard reporting, and data-driven decision-making. My experience includes working with cross-functional teams to develop insights, improve processes, and support organizational goals through structured analytics and reporting solutions.
+</p>
+
+<p>
+I bring expertise in Power BI, SQL, Excel, and data visualization, with a focus on transforming complex data into clear, actionable insights that drive business value and operational efficiency.
+</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        © 2026 Sanjay Pudota. Portfolio built with GitHub Pages.
+      </footer>
     </div>
+  </div>
 
-    <script>
-        const lines = [
-            "[INFO] Initializing analytics environment...",
-            "[INFO] Loading Power BI dashboards...",
-            "[INFO] Fetching compliance reporting modules...",
-            "[INFO] Syncing SQL data pipelines...",
-            "[INFO] Preparing portfolio interface...",
-            "[STATUS] Portfolio ready."
-        ];
+  <script>
+    const lines = [
+      "[INFO] Initializing analytics environment...",
+      "[INFO] Loading Power BI reporting modules...",
+      "[INFO] Fetching compliance analytics components...",
+      "[INFO] Syncing workflow and process mapping records...",
+      "[INFO] Preparing portfolio interface...",
+      "[STATUS] Portfolio ready."
+    ];
 
-        const terminal = document.getElementById("terminalText");
-        let lineIndex = 0;
+    const terminal = document.getElementById("terminalText");
+    let lineIndex = 0;
 
-        function typeLine() {
-            if (lineIndex < lines.length) {
-                terminal.innerHTML += lines[lineIndex] + "\\n";
-                lineIndex++;
-                setTimeout(typeLine, 550);
-            }
-        }
+    function typeLine() {
+      if (lineIndex < lines.length) {
+        terminal.innerHTML += lines[lineIndex] + "\\n";
+        lineIndex++;
+        setTimeout(typeLine, 550);
+      }
+    }
 
-        typeLine();
+    typeLine();
 
-        let percent = 0;
-        const percentEl = document.getElementById("progressPercent");
+    let percent = 0;
+    const percentEl = document.getElementById("progressPercent");
 
-        const progressInterval = setInterval(() => {
-            if (percent < 100) {
-                percent++;
-                percentEl.textContent = percent + "%";
-            } else {
-                clearInterval(progressInterval);
-            }
-        }, 40);
+    const progressInterval = setInterval(() => {
+      if (percent < 100) {
+        percent++;
+        percentEl.textContent = percent + "%";
+      } else {
+        clearInterval(progressInterval);
+      }
+    }, 42);
 
-        setTimeout(() => {
-            document.getElementById("loader").style.display = "none";
-            document.getElementById("portfolio").style.display = "block";
-
-            const reportingChart = document.getElementById('reportingChart');
-            if (reportingChart) {
-                new Chart(reportingChart, {
-                    type: 'line',
-                    data: {
-                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
-                        datasets: [{
-                            label: 'Reporting Activity',
-                            data: [8, 11, 13, 15, 18, 20],
-                            borderColor: '#2563eb',
-                            backgroundColor: 'rgba(37, 99, 235, 0.15)',
-                            fill: true,
-                            tension: 0.3
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
-                    }
-                });
-            }
-
-            const skillsChart = document.getElementById('skillsChart');
-            if (skillsChart) {
-                new Chart(skillsChart, {
-                    type: 'bar',
-                    data: {
-                        labels: ['Power BI', 'SQL', 'Excel', 'Tableau', 'Python', 'Reporting'],
-                        datasets: [{
-                            label: 'Skill Level',
-                            data: [90, 88, 92, 80, 75, 89],
-                            backgroundColor: [
-                                '#2563eb',
-                                '#1d4ed8',
-                                '#3b82f6',
-                                '#60a5fa',
-                                '#93c5fd',
-                                '#0f172a'
-                            ]
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false
-                    }
-                });
-            }
-        }, 4200);
-    </script>
-
+    setTimeout(() => {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("portfolio").style.display = "block";
+    }, 4300);
+  </script>
 </body>
 </html>
