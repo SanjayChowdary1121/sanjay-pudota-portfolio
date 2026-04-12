@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sanjay Pudota Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <style>
         * {
             box-sizing: border-box;
@@ -106,7 +107,7 @@
         }
 
         header {
-            background-color: #1e293b;
+            background: linear-gradient(135deg, #1e293b, #0f172a);
             color: white;
             padding: 45px 20px;
             text-align: center;
@@ -146,7 +147,8 @@
             background: white;
             margin: 20px;
             padding: 25px;
-            border-radius: 10px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
         }
 
         h2 {
@@ -160,6 +162,11 @@
             color: #0f172a;
         }
 
+        .subtext {
+            color: #475569;
+            margin-bottom: 10px;
+        }
+
         .card-container {
             display: flex;
             flex-wrap: wrap;
@@ -169,8 +176,69 @@
         .card {
             background: #f8fafc;
             padding: 18px;
-            border-radius: 8px;
+            border-radius: 10px;
             flex: 1 1 300px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid #2563eb;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
+        .metric-card h3 {
+            margin: 0 0 8px;
+            font-size: 15px;
+            color: #475569;
+        }
+
+        .metric-value {
+            font-size: 30px;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .metric-note {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .chart-wrap {
+            position: relative;
+            height: 320px;
+        }
+
+        .two-column {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .two-column .card {
+            flex: 1 1 450px;
         }
 
         ul {
@@ -182,11 +250,6 @@
             line-height: 1.5;
         }
 
-        .subtext {
-            color: #475569;
-            margin-bottom: 10px;
-        }
-
         a.link {
             color: #2563eb;
             text-decoration: none;
@@ -196,14 +259,10 @@
             text-decoration: underline;
         }
 
-        .two-column {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .two-column .card {
-            flex: 1 1 450px;
+        @media (max-width: 900px) {
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 768px) {
@@ -263,6 +322,7 @@
         </header>
 
         <nav>
+            <a href="#dashboard">Dashboard</a>
             <a href="#about">About</a>
             <a href="#education">Education</a>
             <a href="#skills">Skills</a>
@@ -271,6 +331,58 @@
             <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
         </nav>
+
+        <section id="dashboard">
+            <h2>Analytics Dashboard</h2>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <h3>Dashboards Built</h3>
+                    <div class="metric-value">12+</div>
+                    <div class="metric-note">Reporting and analytics-focused dashboard work</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Projects Completed</h3>
+                    <div class="metric-value">6</div>
+                    <div class="metric-note">Academic and portfolio analytics projects</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Core Tools</h3>
+                    <div class="metric-value">5</div>
+                    <div class="metric-note">Power BI, SQL, Excel, Tableau, Python</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Certifications</h3>
+                    <div class="metric-value">4</div>
+                    <div class="metric-note">Technical and analytics-related certifications</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Analyst Experience</h3>
+                    <div class="metric-value">1</div>
+                    <div class="metric-note">Professional data and compliance analyst role</div>
+                </div>
+                <div class="metric-card">
+                    <h3>Data Accuracy Focus</h3>
+                    <div class="metric-value">90%</div>
+                    <div class="metric-note">Strong emphasis on reporting quality and clarity</div>
+                </div>
+            </div>
+
+            <div class="chart-grid" style="margin-top: 24px;">
+                <div class="chart-card">
+                    <h3>Monthly Reporting Trend</h3>
+                    <div class="chart-wrap">
+                        <canvas id="reportingChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Skills Proficiency Overview</h3>
+                    <div class="chart-wrap">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section id="about">
             <h2>About Me</h2>
@@ -500,6 +612,54 @@
         setTimeout(() => {
             document.getElementById("loader").style.display = "none";
             document.getElementById("portfolio").style.display = "block";
+
+            const reportingChart = document.getElementById('reportingChart');
+            if (reportingChart) {
+                new Chart(reportingChart, {
+                    type: 'line',
+                    data: {
+                        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                        datasets: [{
+                            label: 'Reporting Activity',
+                            data: [8, 11, 13, 15, 18, 20],
+                            borderColor: '#2563eb',
+                            backgroundColor: 'rgba(37, 99, 235, 0.15)',
+                            fill: true,
+                            tension: 0.3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
+
+            const skillsChart = document.getElementById('skillsChart');
+            if (skillsChart) {
+                new Chart(skillsChart, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Power BI', 'SQL', 'Excel', 'Tableau', 'Python', 'Reporting'],
+                        datasets: [{
+                            label: 'Skill Level',
+                            data: [90, 88, 92, 80, 75, 89],
+                            backgroundColor: [
+                                '#2563eb',
+                                '#1d4ed8',
+                                '#3b82f6',
+                                '#60a5fa',
+                                '#93c5fd',
+                                '#0f172a'
+                            ]
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false
+                    }
+                });
+            }
         }, 4200);
     </script>
 
