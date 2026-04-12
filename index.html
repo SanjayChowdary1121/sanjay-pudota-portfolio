@@ -1,37 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sanjay Pudota Portfolio</title>
     <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
             margin: 0;
+            font-family: Arial, sans-serif;
             background-color: #f4f6f8;
             color: #1f2937;
+        }
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            padding: 30px;
+        }
+
+        .loader-box {
+            width: 100%;
+            max-width: 850px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+        }
+
+        .loader-title {
+            font-size: 34px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #f8fafc;
+        }
+
+        .loader-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 28px;
+            font-size: 18px;
+        }
+
+        .terminal {
+            background: #020617;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 220px;
+            font-family: "Courier New", monospace;
+            color: #93c5fd;
+            font-size: 16px;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .progress-container {
+            margin-top: 24px;
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: #1e293b;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #38bdf8, #60a5fa);
+            border-radius: 999px;
+            animation: loadBar 4s linear forwards;
+        }
+
+        @keyframes loadBar {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        #portfolio {
+            display: none;
         }
 
         header {
             background-color: #1e293b;
             color: white;
-            padding: 40px 20px;
+            padding: 45px 20px;
             text-align: center;
         }
 
         header h1 {
             margin-bottom: 10px;
+            font-size: 48px;
+        }
+
+        header p {
+            margin: 8px 0;
+            font-size: 20px;
         }
 
         nav {
             background-color: #0f172a;
-            padding: 12px;
+            padding: 14px;
             text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
 
         nav a {
             color: white;
             text-decoration: none;
             margin: 0 12px;
-            font-size: 14px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #93c5fd;
         }
 
         section {
@@ -44,6 +152,12 @@
         h2 {
             color: #1e293b;
             margin-top: 0;
+            font-size: 24px;
+        }
+
+        h3 {
+            margin-bottom: 8px;
+            color: #0f172a;
         }
 
         .card-container {
@@ -54,106 +168,340 @@
 
         .card {
             background: #f8fafc;
-            padding: 15px;
+            padding: 18px;
             border-radius: 8px;
-            flex: 1 1 250px;
+            flex: 1 1 300px;
         }
 
         ul {
             padding-left: 20px;
         }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .subtext {
+            color: #475569;
+            margin-bottom: 10px;
+        }
+
+        a.link {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        a.link:hover {
+            text-decoration: underline;
+        }
+
+        .two-column {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .two-column .card {
+            flex: 1 1 450px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 34px;
+            }
+
+            header p {
+                font-size: 16px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 6px 8px;
+            }
+
+            .loader-title {
+                font-size: 26px;
+            }
+
+            .loader-subtitle {
+                font-size: 16px;
+            }
+
+            .terminal {
+                font-size: 14px;
+            }
+        }
     </style>
 </head>
-
 <body>
 
-    <header>
-        <h1>Sanjay Pudota</h1>
-        <p>Data Analyst | Compliance & Risk Analytics | Power BI | SQL</p>
-    </header>
+    <div id="loader">
+        <div class="loader-box">
+            <div class="loader-title">Analytics Portfolio Initialization</div>
+            <div class="loader-subtitle">Launching Sanjay Pudota's data and compliance workspace...</div>
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#certifications">Certifications</a>
-        <a href="#contact">Contact</a>
-    </nav>
+            <div class="terminal" id="terminalText"></div>
 
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I am a Data Analyst with a background in business, information systems, and compliance analytics.
-            I have experience working with Power BI, SQL, Excel, and dashboard reporting to support business
-            insights, regulatory tracking, and data-driven decision-making.
-        </p>
-    </section>
-
-    <section id="skills">
-        <h2>Skills</h2>
-        <div class="card-container">
-            <div class="card">
-                <h3>Analytics Tools</h3>
-                <p>Power BI, Tableau, Excel</p>
-            </div>
-            <div class="card">
-                <h3>Technical Skills</h3>
-                <p>SQL, Python, Data Analysis, Data Visualization</p>
-            </div>
-            <div class="card">
-                <h3>Business & Compliance</h3>
-                <p>Compliance Analytics, Reporting, Process Improvement, Dashboard Development</p>
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span>Loading portfolio modules...</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
 
-    <section id="experience">
-        <h2>Experience</h2>
-        <h3>Legal & Compliance Data Analyst – Hudson Valley Credit Union</h3>
-        <ul>
-            <li>Supported compliance reporting and data analysis activities.</li>
-            <li>Worked with dashboards, reporting tools, and business data to improve visibility into compliance processes.</li>
-            <li>Helped organize and track regulatory and operational information for decision-making.</li>
-        </ul>
-    </section>
+    <div id="portfolio">
+        <header>
+            <h1>Sanjay Pudota</h1>
+            <p>Data Analyst | Compliance & Risk Analytics | Power BI | SQL</p>
+            <p>Business & Information Systems Graduate | Dashboard Reporting | Process Improvement</p>
+        </header>
 
-    <section id="projects">
-        <h2>Projects</h2>
-        <div class="card-container">
-            <div class="card">
-                <h3>Compliance Dashboard</h3>
-                <p>Built dashboard concepts for compliance and risk tracking using reporting and visualization techniques.</p>
-            </div>
-            <div class="card">
-                <h3>E-Commerce Sales Analysis</h3>
-                <p>Analyzed sales trends and business performance using analytics and reporting tools.</p>
-            </div>
-            <div class="card">
-                <h3>Machine Failure Prediction</h3>
-                <p>Developed a machine learning project to predict industrial equipment failure.</p>
-            </div>
-            <div class="card">
-                <h3>Time Series Forecasting</h3>
-                <p>Forecasted Coca-Cola stock prices using ARIMA-based time series analysis.</p>
-            </div>
-        </div>
-    </section>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#certifications">Certifications</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-    <section id="certifications">
-        <h2>Certifications</h2>
-        <ul>
-            <li>ServiceNow Certified System Administrator</li>
-            <li>HIPAA Certification</li>
-        </ul>
-    </section>
+        <section id="about">
+            <h2>About Me</h2>
+            <p>
+                I am a Data Analyst with a strong academic background in computer science, business, and information systems,
+                along with hands-on experience in compliance analytics, dashboard reporting, and business data analysis.
+                My work focuses on transforming raw data into meaningful insights that support operational visibility,
+                regulatory tracking, and informed decision-making.
+            </p>
+            <p>
+                I have experience using Power BI, SQL, Excel, Tableau, and Python for reporting, visualization, and analysis.
+                I am particularly interested in data analyst, compliance analyst, risk analyst, and business analyst roles where
+                I can combine technical skills with business understanding to solve problems and improve processes.
+            </p>
+        </section>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Email: sanjaychowdary87@gmail.com</p>
-        <p>LinkedIn: www.linkedin.com/in/sanjay-p1324</p>
-        <p>GitHub: https://github.com/SanjayChowdary1121</p>
-    </section>
+        <section id="education">
+            <h2>Education</h2>
+            <div class="two-column">
+                <div class="card">
+                    <h3>New Jersey Institute of Technology</h3>
+                    <p class="subtext">Master of Science in Business and Information Systems | Graduated December 2024</p>
+                    <ul>
+                        <li>Built a strong foundation in business systems, analytics, system analysis, and data-driven decision-making.</li>
+                        <li>Completed academic projects in forecasting, data analytics, web systems development, enterprise architecture, and business analysis.</li>
+                        <li>Graduated with a GPA of 3.5.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Loyola Academy</h3>
+                    <p class="subtext">Bachelor’s Degree in Computer Science and Engineering</p>
+                    <ul>
+                        <li>Developed technical knowledge in software, programming, analytics, and machine learning foundations.</li>
+                        <li>Worked on a machine failure prediction project using machine learning algorithms in an industrial use case.</li>
+                        <li>Completed undergraduate studies with a percentage of 70%.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Analytics & Visualization Tools</h3>
+                    <ul>
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                        <li>Microsoft Excel</li>
+                        <li>Dashboard Development</li>
+                        <li>Data Visualization</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Technical Skills</h3>
+                    <ul>
+                        <li>SQL</li>
+                        <li>Python</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>Data Analysis</li>
+                        <li>Data Cleaning</li>
+                        <li>Reporting and Metrics Tracking</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Business, Compliance & Process Skills</h3>
+                    <ul>
+                        <li>Compliance Analytics</li>
+                        <li>Risk Reporting</li>
+                        <li>Process Improvement</li>
+                        <li>Business Analysis</li>
+                        <li>System Analysis and Design</li>
+                        <li>Stakeholder Communication</li>
+                        <li>Regulatory Tracking</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Platforms & Other Tools</h3>
+                    <ul>
+                        <li>ServiceNow</li>
+                        <li>Salesforce</li>
+                        <li>Zoho CRM</li>
+                        <li>Google Analytics</li>
+                        <li>Mailchimp</li>
+                        <li>Canva</li>
+                        <li>Microsoft Office Suite</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            <h3>Legal & Compliance Data Analyst – Hudson Valley Credit Union</h3>
+            <p class="subtext">Poughkeepsie, New York</p>
+            <ul>
+                <li>Supported compliance reporting and analytics activities by working with data, dashboards, and documentation used for regulatory and operational visibility.</li>
+                <li>Assisted in organizing, tracking, and analyzing compliance-related information to improve reporting accuracy and support internal decision-making.</li>
+                <li>Worked with business data, reporting tools, and workflow information to identify trends, gaps, and opportunities for process improvement.</li>
+                <li>Contributed to dashboard and reporting efforts that helped present compliance and risk-related metrics in a more structured and understandable format.</li>
+                <li>Helped maintain organized tracking of requests, reports, and regulatory items across business processes and internal teams.</li>
+                <li>Supported process mapping and operational analysis activities by documenting workflows and identifying steps where efficiency and visibility could be improved.</li>
+            </ul>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="card-container">
+                <div class="card">
+                    <h3>Compliance Dashboard</h3>
+                    <ul>
+                        <li>Designed dashboard concepts for compliance and risk monitoring using reporting and visualization techniques.</li>
+                        <li>Focused on improving the visibility of regulatory tracking, trends, and reporting metrics for business users.</li>
+                        <li>Demonstrated how data can be presented in a clear and decision-friendly format for internal stakeholders.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>E-Commerce Sales Analysis</h3>
+                    <ul>
+                        <li>Analyzed e-commerce sales data to identify business trends, performance patterns, and improvement opportunities.</li>
+                        <li>Built insights around sales activity and reporting outputs using analytics and visualization techniques.</li>
+                        <li>Presented findings in a structured format to support data-driven business understanding.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Machine Failure Prediction Using ML Algorithms</h3>
+                    <ul>
+                        <li>Developed a machine learning project focused on predicting machine failures in automated industrial environments.</li>
+                        <li>Applied analytical thinking and model-based techniques to identify failure patterns from data.</li>
+                        <li>Demonstrated how predictive analytics can support operational reliability and early issue detection.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Time Series Forecasting of Coca-Cola Stock Prices</h3>
+                    <ul>
+                        <li>Built a forecasting project using ARIMA to analyze historical stock price trends and project future values.</li>
+                        <li>Explored time series concepts, trend behavior, and model-based prediction methods.</li>
+                        <li>Showed the use of statistical analysis in financial forecasting scenarios.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Diabetes Analysis Using SVM</h3>
+                    <ul>
+                        <li>Used Support Vector Machines to analyze diabetes-related data and support early pattern identification.</li>
+                        <li>Applied machine learning techniques to a healthcare-focused dataset for analytical interpretation.</li>
+                        <li>Strengthened understanding of classification models and predictive analysis use cases.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>Online Education Website Development</h3>
+                    <ul>
+                        <li>Developed an online education website project using Python and related tools.</li>
+                        <li>Created a platform concept where students and faculty could interact through a structured online learning system.</li>
+                        <li>Combined technical development with user-focused functionality and business requirements.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <ul>
+                <li>ServiceNow Certified System Administrator</li>
+                <li>HIPAA Certification</li>
+                <li>Google Analytics Certification</li>
+                <li>HubSpot Email Marketing Certification</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <h2>Contact</h2>
+            <p>Email: sanjaychowdary87@gmail.com</p>
+            <p>LinkedIn:
+                <a class="link" href="https://www.linkedin.com/" target="_blank">www.linkedin.com/in/sanjay-p1324</a>
+            </p>
+            <p>GitHub:
+                <a class="link" href="https://github.com/SanjayChowdary1121" target="_blank">github.com/SanjayChowdary1121</a>
+            </p>
+        </section>
+    </div>
+
+    <script>
+        const lines = [
+            "[INFO] Initializing analytics environment...",
+            "[INFO] Loading Power BI dashboards...",
+            "[INFO] Fetching compliance reporting modules...",
+            "[INFO] Syncing SQL data pipelines...",
+            "[INFO] Preparing portfolio interface...",
+            "[STATUS] Portfolio ready."
+        ];
+
+        const terminal = document.getElementById("terminalText");
+        let lineIndex = 0;
+
+        function typeLine() {
+            if (lineIndex < lines.length) {
+                terminal.innerHTML += lines[lineIndex] + "\\n";
+                lineIndex++;
+                setTimeout(typeLine, 550);
+            }
+        }
+
+        typeLine();
+
+        let percent = 0;
+        const percentEl = document.getElementById("progressPercent");
+
+        const progressInterval = setInterval(() => {
+            if (percent < 100) {
+                percent++;
+                percentEl.textContent = percent + "%";
+            } else {
+                clearInterval(progressInterval);
+            }
+        }, 40);
+
+        setTimeout(() => {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("portfolio").style.display = "block";
+        }, 4200);
+    </script>
 
 </body>
 </html>
