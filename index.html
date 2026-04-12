@@ -37,7 +37,6 @@
       color: inherit;
     }
 
-    /* Loader */
     #loader {
       position: fixed;
       inset: 0;
@@ -122,7 +121,6 @@
       display: none;
     }
 
-    /* Nav */
     .topbar {
       position: sticky;
       top: 0;
@@ -169,7 +167,6 @@
       padding: 26px 20px 60px;
     }
 
-    /* Hero */
     .hero {
       display: grid;
       grid-template-columns: 1.3fr 0.7fr;
@@ -178,7 +175,6 @@
       align-items: stretch;
     }
 
-    .card,
     .hero-left,
     .hero-right,
     .panel,
@@ -186,8 +182,7 @@
     .skill-card,
     .cert-card,
     .contact-card,
-    .dash-card,
-    .chart-card {
+    .dash-card {
       background: rgba(10, 21, 38, 0.9);
       border: 1px solid var(--line);
       border-radius: 22px;
@@ -304,7 +299,6 @@
       margin: 0;
     }
 
-    /* Stats */
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
@@ -334,7 +328,6 @@
       line-height: 1.4;
     }
 
-    /* Sections */
     .section {
       margin-top: 22px;
     }
@@ -367,7 +360,6 @@
     .panel p,
     .panel li,
     .project-card li,
-    .skill-card li,
     .cert-card p,
     .contact-card p,
     .dash-card p {
@@ -418,7 +410,6 @@
       border-bottom: none;
     }
 
-    /* Dashboard showcase */
     .dashboard-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -491,14 +482,6 @@
       border-radius: 999px;
     }
 
-    /* Experience */
-    .experience-feature .panel {
-      background:
-        radial-gradient(circle at top right, rgba(99,164,255,0.08), transparent 22%),
-        rgba(10, 21, 38, 0.94);
-    }
-
-    /* Projects */
     .projects-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -519,7 +502,6 @@
       margin-bottom: 14px;
     }
 
-    /* Skills */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -528,6 +510,10 @@
 
     .skill-card {
       padding: 20px;
+      background: rgba(10, 21, 38, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
     }
 
     .skill-list {
@@ -545,7 +531,6 @@
       font-size: 13px;
     }
 
-    /* Cert & Contact */
     .cert-grid,
     .contact-grid {
       display: grid;
@@ -556,6 +541,13 @@
     .cert-card,
     .contact-card {
       padding: 24px;
+    }
+
+    .contact-card {
+      background: rgba(10, 21, 38, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
     }
 
     .contact-link {
@@ -756,7 +748,7 @@
         <div class="dashboard-grid">
           <div class="dash-card">
             <h3>Compliance & Reporting Dashboard Concept</h3>
-            <p>This section is designed to reflect the kind of analytics work aligned with my background in reporting, compliance support, and business visibility.</p>
+            <p>This section reflects the type of analytics work aligned with my background in reporting, compliance support, and business visibility.</p>
             <div class="dash-preview">
               <div class="dash-metrics">
                 <div class="metric-box">
@@ -791,13 +783,13 @@
             <ul>
               <li>Represents dashboard-style reporting relevant to compliance, tracking, and business visibility.</li>
               <li>Highlights structured metrics, progress indicators, and operational reporting concepts.</li>
-              <li>Can later be replaced with a real Power BI screenshot if you want to showcase an actual dashboard image.</li>
+              <li>Can later be replaced with a real Power BI screenshot.</li>
             </ul>
           </div>
 
           <div class="dash-card">
             <h3>Analyst Tools Overview</h3>
-            <p>A simple visual block to reinforce the technical side of the portfolio and make the page feel more data-analyst focused.</p>
+            <p>A visual block to reinforce the technical side of the portfolio and make the page feel more data-analyst focused.</p>
             <div class="dash-preview">
               <div class="dash-metrics">
                 <div class="metric-box">
@@ -830,15 +822,15 @@
               </div>
             </div>
             <ul>
-              <li>Provides a quick visual summary of tools commonly associated with my reporting and analytics work.</li>
-              <li>Adds the dashboard feel you wanted without making the page look overly basic or text-heavy.</li>
+              <li>Provides a quick visual summary of tools associated with my reporting and analytics work.</li>
+              <li>Adds the dashboard feel without making the page look text-heavy.</li>
               <li>Keeps the site aligned with a data analyst identity rather than a plain resume page.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <section id="experience" class="experience-feature section">
+      <section id="experience" class="section">
         <div class="panel">
           <div class="subhead">Professional Experience</div>
           <h2 class="section-title">Legal & Compliance Data Analyst — Hudson Valley Credit Union</h2>
@@ -987,17 +979,15 @@
             <h3>Professional Contact</h3>
             <p>Email: <span class="contact-link">sanjaychowdary87@gmail.com</span></p>
             <p>GitHub: <a class="contact-link" href="https://github.com/SanjayChowdary1121" target="_blank">github.com/SanjayChowdary1121</a></p>
-            <p>LinkedIn: <a class="contact-link" href="https://www.linkedin.com/in/sanjay-p1324" target="_blank">www.linkedin.com/in/sanjay-p1324</a></p>
+            <p>LinkedIn: <a class="contact-link" href="https://www.linkedin.com/in/sanjay-p1324" target="_blank">linkedin.com/in/sanjay-p1324</a></p>
           </div>
 
           <div class="contact-card">
-            <h3>Professional Summary</h3>
-            <p>
-              Data Analyst with a strong foundation in business and information systems, specializing in compliance analytics, dashboard reporting, and data-driven decision-making.
-            </p>
-            <p>
-              Experienced in supporting cross-functional teams through structured analytics, reporting solutions, process mapping, and business-focused insights.
-            </p>
+            <h3>Quick Links</h3>
+            <p>Portfolio: <a class="contact-link" href="https://sanjaychowdary1121.github.io/sanjay-pudota-portfolio/" target="_blank">Live Portfolio Link</a></p>
+            <p>GitHub: <a class="contact-link" href="https://github.com/SanjayChowdary1121" target="_blank">Open GitHub Profile</a></p>
+            <p>LinkedIn: <a class="contact-link" href="https://www.linkedin.com/in/sanjay-p1324" target="_blank">Open LinkedIn Profile</a></p>
+            <p>Email: <a class="contact-link" href="mailto:sanjaychowdary87@gmail.com">Send an Email</a></p>
           </div>
         </div>
       </section>
